@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Pacifico&display=swap');
+
+.carrito-page {
+  min-height: 100vh;
+  background: #F5EFE0;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+}
+
+/* Topbar — igual al mockup */
+.carrito-topbar {
+  position: relative; z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  background: rgba(245,239,224,0.6);
+  backdrop-filter: blur(20px);
+}
+
+.btn-volver {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #5A5048;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 50px;
+  transition: all 0.2s;
+}
+.btn-volver:hover { background: rgba(196,99,42,0.08); color: #C4632A; }
+
+.carrito-titulo {
+  font-family: 'Inter', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #1E1A17;
+  text-align: center;
+}
+
+/* Layout central — igual al mockup */
+.carrito-layout {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 48px 80px;
+}
+
+/* ── COLUMNA IZQUIERDA ── */
+.col-card {
+  background: white;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 4px 40px rgba(42,36,32,0.1);
+}
+
+.col-titulo {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  color: #1E1A17;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+/* Foto grande del plato */
+.carrito-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 20px;
+}
+
+.item-foto-wrap {
+  width: 100%;
+  height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 20px rgba(42,36,32,0.13);
+}
+
+.item-foto {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+.item-foto-wrap:hover .item-foto { transform: scale(1.04); }
+
+/* Nombre + precio + controles en fila */
+.item-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.item-info { flex: 1; }
+
+.item-nombre {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1E1A17;
+  margin-bottom: 4px;
+}
+
+.item-precio-unit {
+  font-size: 19px;
+  color: #7A6E62;
+  font-weight: 500;
+}
+
+/* Controles qty — redondeados como mockup */
+.item-qty-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FAF7F0;
+  border: 1.5px solid rgba(196,99,42,0.18);
+  border-radius: 50px;
+  padding: 8px 16px;
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  font-weight: 700;
+  color: #7A6E62;
+  cursor: pointer;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s;
+  line-height: 1;
+}
+.qty-btn:hover { background: rgba(196,99,42,0.12); color: #C4632A; }
+
+.qty-num {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1E1A17;
+  min-width: 20px;
+  text-align: center;
+}
+
+.item-subtotal {
+  font-size: 20px;
+  font-weight: 900;
+  color: #C4632A;
+}
+
+/* Footer total + envío */
+.items-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1.5px solid rgba(196,99,42,0.1);
+  margin-top: 8px;
+}
+
+.items-footer-label {
+  font-size: 20px;
+  color: #7A6E62;
+  font-weight: 500;
+}
+.items-footer-label strong { color: #1E1A17; font-size: 20px; font-weight: 900; }
+
+.items-footer-envio {
+  font-size: 20px;
+  color: #7A6E62;
+  font-weight: 500;
+}
+
+.gratis-text {
+  color: #C4632A;
+  font-weight: 900;
+}
+
+/* ── COLUMNA DERECHA ── */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1E1A17;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 18px 20px;
+  border: 1.5px solid #E0D8CC;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  color: #1E1A17;
+  background: white;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus {
+  border-color: #C4632A;
+  box-shadow: 0 0 0 3px rgba(196,99,42,0.1);
+}
+.form-input-error { border-color: #E05050 !important; }
+.form-input::placeholder { color: #C0B8B0; }
+
+/* Error — igual al mockup */
+.error-box {
+  background: #FEF0F0;
+  border: 1px solid rgba(220,60,60,0.18);
+  color: #C43030;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+/* Resumen precios */
+.resumen-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 24px 0 28px;
+}
+
+.resumen-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  color: #7A6E62;
+}
+
+.resumen-total-row {
+  font-size: 20px;
+  font-weight: 900;
+  color: #1E1A17;
+  padding-top: 14px;
+  border-top: 1.5px solid #EDE5D5;
+}
+.resumen-total-row strong { font-size: 22px; }
+
+/* Botón confirmar — grande y naranja como mockup */
+.btn-confirmar {
+  width: 100%;
+  background: linear-gradient(135deg, #D4692E, #E8824A);
+  color: white;
+  border: none;
+  padding: 26px;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(196,99,42,0.4);
+  transition: all 0.25s;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-confirmar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(196,99,42,0.5);
+}
+.btn-confirmar:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.btn-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 22px; height: 22px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+}
+
+/* Empty */
+.carrito-empty {
+  min-height: 100vh;
+  background: #F5EFE0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.empty-content {
+  text-align: center;
+  background: white;
+  border-radius: 28px;
+  padding: 56px 48px;
+  box-shadow: 0 8px 48px rgba(42,36,32,0.1);
+  max-width: 420px;
+  position: relative; z-index: 2;
+}
+
+.empty-icon { margin-bottom: 20px; }
+.empty-titulo { font-size: 28px; font-weight: 900; color: #1E1A17; margin-bottom: 12px; }
+.empty-sub { font-size: 17px; color: #7A6E62; line-height: 1.6; margin-bottom: 28px; }
+
+.btn-ir-menu {
+  background: #C4632A;
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(196,99,42,0.35);
+}
+
+@media (max-width: 768px) {
+  .carrito-layout { grid-template-columns: 1fr; padding: 0 20px 60px; }
+  .carrito-topbar { padding: 16px 24px; }
+  .col-card { padding: 24px; }
+  .item-foto-wrap { height: 200px; }
+}

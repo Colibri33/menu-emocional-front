@@ -1,0 +1,122 @@
+.formulario {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #F5EFE0 0%, #FAF7F0 100%);
+  position: relative;
+  padding: 80px 24px 40px;
+}
+
+.progress-bar-container {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: rgba(196, 99, 42, 0.12);
+  z-index: 300;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--terracotta), var(--gold));
+  border-radius: 0 2px 2px 0;
+}
+
+.progress-label {
+  position: fixed;
+  top: 12px; right: 20px;
+  font-size: 12px; color: var(--muted);
+  font-weight: 500; z-index: 300;
+}
+
+.btn-back {
+  position: fixed;
+  top: 14px; left: 20px;
+  background: none; border: none;
+  color: var(--muted); font-size: 14px;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  z-index: 300; transition: color 0.2s;
+}
+.btn-back:hover { color: var(--terracotta); }
+
+.formulario-content {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 560px;
+}
+
+.pregunta-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  padding: 52px 44px;
+  border: 1px solid rgba(196, 99, 42, 0.1);
+  box-shadow: 0 20px 60px rgba(42, 36, 32, 0.08);
+  text-align: center;
+}
+
+.pregunta-emoji {
+  font-size: 52px;
+  margin-bottom: 24px;
+  display: block;
+}
+
+.pregunta-titulo {
+  font-size: var(--text-3xl);
+  color: var(--charcoal);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.pregunta-subtexto {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-bottom: 36px;
+  font-style: italic;
+}
+
+.opciones-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.opcion-btn {
+  background: var(--cream);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: var(--text-sm);
+  color: var(--charcoal);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.opcion-btn:hover { border-color: var(--terracotta); background: white; color: var(--terracotta); }
+.opcion-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.opcion-selected { border-color: var(--terracotta) !important; background: rgba(196,99,42,0.08) !important; color: var(--terracotta) !important; }
+
+.checkmark { font-size: 16px; font-weight: bold; color: var(--terracotta); }
+
+.formulario-loading {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .pregunta-card { padding: 36px 24px; border-radius: 20px; }
+  .pregunta-titulo { font-size: var(--text-2xl); }
+}

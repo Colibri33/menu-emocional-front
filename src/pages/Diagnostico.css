@@ -1,0 +1,102 @@
+.diagnostico {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #F5EFE0, #FAF7F0);
+  padding: 88px 24px 60px;
+  position: relative;
+}
+
+.loading-screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 32px; z-index: 10;
+  background: rgba(245,239,224,0.95); backdrop-filter: blur(12px);
+}
+.loading-orb { width: 96px; height: 96px; border-radius: 50%; filter: blur(2px); }
+.loading-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--text-xl); color: var(--muted); font-style: italic;
+}
+
+.result-container {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 660px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+/* Mood card */
+.mood-card { padding: 48px 44px; text-align: center; }
+
+.mood-icono {
+  font-size: 52px;
+  margin-bottom: 16px;
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.mood-titulo { font-size: var(--text-4xl); color: var(--charcoal); margin-bottom: 14px; }
+.mood-descripcion { font-size: var(--text-lg); color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+
+.bienestar-bar-wrap { display: flex; align-items: center; gap: 14px; }
+.bienestar-label { font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.bienestar-track { flex: 1; height: 8px; background: var(--cream); border-radius: 4px; overflow: hidden; }
+.bienestar-fill { height: 100%; border-radius: 4px; }
+.bienestar-pct { font-size: 16px; font-weight: 700; min-width: 40px; text-align: right; }
+
+.auth-nudge {
+  margin-top: 20px;
+  font-size: 13px; color: var(--muted);
+  padding: 12px 16px;
+  background: var(--cream); border-radius: 12px;
+  text-align: center;
+}
+.auth-nudge button { background:none; border:none; color:var(--terracotta); font-weight:600; cursor:pointer; font-size:inherit; }
+.auth-nudge button:hover { text-decoration: underline; }
+
+/* Plato result */
+.plato-result-card { overflow: hidden; }
+
+.plato-result-header {
+  padding: 14px 28px;
+  color: white; font-size: 14px; font-weight: 600; letter-spacing: 0.3px;
+}
+
+.plato-result-body {
+  display: flex; gap: 28px; padding: 28px; align-items: flex-start;
+}
+
+.plato-result-img-wrap {
+  position: relative; flex-shrink: 0;
+}
+
+.plato-result-img {
+  width: 180px; height: 180px;
+  object-fit: cover; border-radius: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.plato-result-overlay {
+  position: absolute; bottom: 10px; left: 10px; right: 10px;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
+  border-radius: 10px; padding: 6px 12px; text-align: center;
+}
+
+.plato-result-precio { color: white; font-size: 16px; font-weight: 700; font-family: 'Cormorant Garamond', serif; }
+
+.plato-result-info { flex: 1; }
+.plato-result-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
+.plato-result-nombre { font-size: var(--text-3xl); color: var(--charcoal); margin-bottom: 10px; }
+.plato-result-desc { font-size: var(--text-sm); color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.plato-result-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.plato-result-actions {
+  padding: 0 28px 28px;
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.plato-result-actions .btn-primary { flex: 1; justify-content: center; min-width: 180px; }
+
+@media (max-width: 540px) {
+  .plato-result-body { flex-direction: column; align-items: center; }
+  .plato-result-img { width: 100%; height: 200px; }
+  .mood-card { padding: 36px 24px; }
+}

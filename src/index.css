@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Pacifico&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
+:root {
+  --cream: #F5EFE0;
+  --warm-white: #FAF7F0;
+  --terracotta: #C4632A;
+  --terracotta-light: #E07A45;
+  --deep-green: #2D4A2D;
+  --sage: #7A9E7A;
+  --gold: #D4A853;
+  --charcoal: #1E1A17;
+  --muted: #7A6E62;
+  --border: rgba(196, 99, 42, 0.15);
+  --shadow-sm: 0 4px 16px rgba(42,36,32,0.08);
+  --shadow-md: 0 12px 40px rgba(42,36,32,0.12);
+  --shadow-lg: 0 24px 64px rgba(42,36,32,0.16);
+
+  /* 🔥 NUEVA ESCALA MÁS GRANDE */
+  --text-xs: 16px;
+  --text-sm: 19px;
+  --text-base: 22px;
+  --text-lg: 28px;
+  --text-xl: 34px;
+  --text-2xl: 44px;
+  --text-3xl: 56px;
+  --text-4xl: 72px;
+  --text-hero: clamp(4.5rem, 10vw, 8rem);
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+  font-size: 18px; /* 🔥 Aumenta escala global */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.8;
+  background: var(--warm-white);
+  color: var(--charcoal);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 🔥 HEADINGS MÁS GRANDES */
+h1 { 
+  font-size: var(--text-4xl); 
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+h2 { 
+  font-size: var(--text-3xl); 
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h3 { 
+  font-size: var(--text-2xl); 
+  font-weight: 600;
+}
+
+h4 { 
+  font-size: var(--text-xl); 
+  font-weight: 600;
+}
+
+p { 
+  font-size: var(--text-base);
+  line-height: 1.8; 
+}
+
+/* Scroll */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { 
+  background: var(--terracotta); 
+  border-radius: 4px; 
+}
+
+/* BOTONES */
+.btn-primary {
+  background: var(--terracotta);
+  color: white;
+  border: none;
+  padding: 18px 40px;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-light);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(196,99,42,0.35);
+}
+
+.btn-primary:disabled { 
+  opacity: 0.6; 
+  cursor: not-allowed; 
+  transform: none; 
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--terracotta);
+  border: 2px solid var(--terracotta);
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-secondary:hover { 
+  background: var(--terracotta); 
+  color: white; 
+  transform: translateY(-3px); 
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+  color: var(--charcoal);
+  border: 1px solid var(--border);
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover { 
+  background: white; 
+  border-color: var(--terracotta); 
+  color: var(--terracotta); 
+}
+
+/* CARDS */
+.card {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+/* INPUTS */
+.input {
+  width: 100%;
+  padding: 18px 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--text-sm);
+  color: var(--charcoal);
+  background: var(--warm-white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(196,99,42,0.12);
+}
+
+/* TAGS */
+.tag {
+  background: rgba(196,99,42,0.08);
+  color: var(--terracotta);
+  font-size: var(--text-xs);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-weight: 600;
+  border: 1px solid rgba(196,99,42,0.2);
+  letter-spacing: 0.3px;
+
+  /* =========================================================
+   🔥 FORZAR TIPOGRAFÍA MÁS GRANDE (PÉGALO AL FINAL DEL CSS)
+   ========================================================= */
+html {
+  font-size: 20px !important; /* sube toda la escala */
+}
+
+body {
+  font-size: 1.2rem !important; /* texto general más grande */
+  line-height: 1.8 !important;
+}
+
+/* Headings */
+h1 { font-size: 3.6rem !important; line-height: 1.1 !important; }
+h2 { font-size: 2.8rem !important; line-height: 1.15 !important; }
+h3 { font-size: 2.2rem !important; line-height: 1.2 !important; }
+h4 { font-size: 1.8rem !important; line-height: 1.25 !important; }
+
+/* Texto común */
+p, span, li, label, a, small {
+  font-size: 1.1rem !important;
+}
+
+/* Componentes típicos */
+button, input, select, textarea {
+  font-size: 1.1rem !important;
+}
+
+.tag {
+  font-size: 1rem !important;
+}
+
+.btn-primary, .btn-secondary, .btn-ghost {
+  font-size: 1.1rem !important;
+}
+}
