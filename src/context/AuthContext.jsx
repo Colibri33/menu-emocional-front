@@ -8,67 +8,131 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Primero escuchar cambios — esto captura el OAuth redirect
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null)
-      setLoading(false)
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setUser(session?.user ?? null)
+        setLoading(false)
 
-      if (event === 'SIGNED_IN') {
-        if (window.location.hash.includes('access_token')) {
-          window.history.replaceState(null, '', window.location.pathname)
+        // Limpia la URL si llegan tokens o code después del login
+        const hasHashTokens = window.location.hash.includes('access_token')
+        const hasCode = window.location.search.includes('code=')
+
+        if (hasHashTokens || hasCode) {
+          window.history.replaceState({}, document.title, window.location.pathname)
         }
       }
-    })
+    )
 
-    // Luego verificar sesión existente
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null)
+    const cargarSesion = async () => {
+      const { data, error } = await supabase.auth.getSession()
+
+      if (error) {
+        console.error('Error obteniendo sesión:', error.message)
+      }
+
+      setUser(data?.session?.user ?? null)
       setLoading(false)
-    })
+    }
+
+    cargarSesion()
 
     return () => subscription.unsubscribe()
   }, [])
 
   const loginConGoogle = async () => {
-    await supabase.auth.signInWithOAuth({
+    const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: 'https://menu-emocional-back.onrender.com',
-        redirectTo: 'https://qukdeawuwkwfpnqsbrss.supabase.co/auth/v1/callback',
+        // Debe ser TU FRONTEND, no el backend ni el callback de Supabase
+        redirectTo: `${window.location.origin}/auth/callback`,
         queryParams: {
           access_type: 'offline',
           prompt: 'consent',
-        }
-      }
+        },
+      },
     })
+
+    if (error) {
+      console.error('Error con Google login:', error.message)
+    }
+
+    return { data, error }
   }
 
-  const registrarse = async (email, password) =>
-    supabase.auth.signUp({ email, password })
+  const registrarse = async (email, password) => {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+      },
+    })
 
-  const iniciarSesion = async (email, password) =>
-    supabase.auth.signInWithPassword({ email, password })
+    if (error) {
+      console.error('Error al registrarse:', error.message)
+    }
+
+    return { data, error }
+  }
+
+  const iniciarSesion = async (email, password) => {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    })
+
+    if (error) {
+      console.error('Error al iniciar sesión:', error.message)
+    }
+
+    return { data, error }
+  }
 
   const cerrarSesion = async () => {
-    await supabase.auth.signOut()
+    const { error } = await supabase.auth.signOut()
+
+    if (error) {
+      console.error('Error al cerrar sesión:', error.message)
+      return { error }
+    }
+
     setUser(null)
+    return { error: null }
   }
 
   const actualizarPerfil = async (datos) => {
-    const { error } = await supabase.auth.updateUser({ data: datos })
-    if (!error) setUser(prev => ({
+    const { data, error } = await supabase.auth.updateUser({
+      data: datos,
+    })
+
+    if (error) {
+      console.error('Error actualizando perfil:', error.message)
+      return { data: null, error }
+    }
+
+    setUser(prev => ({
       ...prev,
-      user_metadata: { ...prev.user_metadata, ...datos }
+      user_metadata: {
+        ...prev?.user_metadata,
+        ...datos,
+      },
     }))
-    return { error }
+
+    return { data, error }
   }
 
   return (
-    <AuthContext.Provider value={{
-      user, loading,
-      loginConGoogle, registrarse, iniciarSesion,
-      cerrarSesion, actualizarPerfil
-    }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        loginConGoogle,
+        registrarse,
+        iniciarSesion,
+        cerrarSesion,
+        actualizarPerfil,
+      }}
+    >
       {!loading && children}
     </AuthContext.Provider>
   )

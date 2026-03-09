@@ -9,7 +9,9 @@ import Auth from './pages/auth/Auth'
 import Perfil from './pages/Perfil'
 import Historial from './pages/Historial'
 import Bienestar from './pages/bienestar/Bienestar'
+import AuthCallback from './pages/AuthCallback'
 
+<Route path="/auth/callback" element={<AuthCallback />} />
 export default function App() {
   return (
     <Routes>
