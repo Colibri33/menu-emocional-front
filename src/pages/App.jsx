@@ -11,20 +11,20 @@ import Historial from './pages/Historial'
 import Bienestar from './pages/bienestar/Bienestar'
 import AuthCallback from './pages/AuthCallback'
 
-<Route path="/auth/callback" element={<AuthCallback />} />
 export default function App() {
   return (
     <Routes>
-      <Route path="/"             element={<Landing />} />
-      <Route path="/formulario"   element={<Formulario />} />
-      <Route path="/diagnostico"  element={<Diagnostico />} />
-      <Route path="/tienda"       element={<Tienda />} />
-      <Route path="/carrito"      element={<Carrito />} />
+      <Route path="/" element={<Landing />} />
+      <Route path="/formulario" element={<Formulario />} />
+      <Route path="/diagnostico" element={<Diagnostico />} />
+      <Route path="/tienda" element={<Tienda />} />
+      <Route path="/carrito" element={<Carrito />} />
       <Route path="/confirmacion" element={<Confirmacion />} />
-      <Route path="/auth"         element={<Auth />} />
-      <Route path="/perfil"       element={<Perfil />} />
-      <Route path="/historial"    element={<Historial />} />
-      <Route path="/bienestar"    element={<Bienestar />} />
+      <Route path="/auth" element={<Auth />} />
+      <Route path="/perfil" element={<Perfil />} />
+      <Route path="/historial" element={<Historial />} />
+      <Route path="/bienestar" element={<Bienestar />} />
+      <Route path="/auth/callback" element={<AuthCallback />} />
     </Routes>
   )
 }
