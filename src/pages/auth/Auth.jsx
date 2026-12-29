@@ -38,8 +38,13 @@ export default function Auth() {
     setError(''); setMensaje(''); setLoading(true)
     try {
       if (modo === 'registro') {
-        const { error } = await registrarse(email, password, { data: { nombre } })
+        const { data, error } = await registrarse(email, password, { nombre })
         if (error) throw error
+        // Si Supabase no exige confirmar el correo, la sesión queda abierta de una vez
+        if (data?.session) {
+          navigate('/formulario')
+          return
+        }
         setMensaje('¡Cuenta creada! Revisa tu correo para confirmar.')
       } else if (modo === 'login') {
         const { error } = await iniciarSesion(email, password)
@@ -59,7 +64,13 @@ export default function Auth() {
         'Password should be at least 6 characters': 'La contraseña debe tener al menos 6 caracteres.',
         'Email not confirmed': 'Debes confirmar tu correo antes de entrar.',
       }
-      setError(msgs[e.message] || 'Ocurrió un error. Intenta de nuevo.')
+      const sinConexion = /fetch|network/i.test(e.message || '')
+      setError(
+        msgs[e.message] ||
+        (sinConexion
+          ? 'El registro no está disponible en este momento. Puedes continuar sin cuenta.'
+          : 'Ocurrió un error. Intenta de nuevo.')
+      )
     } finally {
       setLoading(false)
     }

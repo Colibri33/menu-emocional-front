@@ -59,12 +59,13 @@ export function AuthProvider({ children }) {
     return { data, error }
   }
 
-  const registrarse = async (email, password) => {
+  const registrarse = async (email, password, datos = {}) => {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/auth/callback`,
+        data: datos,
       },
     })
 

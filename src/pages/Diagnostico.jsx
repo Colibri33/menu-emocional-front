@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { DIAGNOSTICOS, MENU } from '../lib/data'
-import { useDiagnosis } from '../hooks/useDiagnosis'
 import { useAuth } from '../context/AuthContext'
 import ThreeBackground from '../components/ThreeBackground'
 import Navbar from '../components/Navbar'
@@ -12,24 +11,21 @@ export default function Diagnostico() {
   const { state } = useLocation()
   const navigate = useNavigate()
   const { user } = useAuth()
-  const { diagnosticar } = useDiagnosis()
   const [fase, setFase] = useState('cargando')
   const [resultado, setResultado] = useState(null)
 
   useEffect(() => {
-    const run = async () => {
-      if (state?.respuestas) {
-        const r = await diagnosticar(state.respuestas)
-        setResultado(r)
-      } else if (state?.mood) {
-        const mood = state.mood
-        const diagnostico = DIAGNOSTICOS[mood]
-        const plato = MENU.find(p => p.id === diagnostico.plato_id)
-        setResultado({ mood, pct: state.pct || 0.6, diagnostico, plato })
-      }
-      setTimeout(() => setFase('listo'), 2400)
+    // Sin respuestas no hay nada que mostrar: se entró directo por la URL
+    if (!state?.mood) {
+      navigate('/formulario', { replace: true })
+      return
     }
-    run()
+    // El diagnóstico ya llega calculado y guardado; aquí solo se muestra
+    const diagnostico = DIAGNOSTICOS[state.mood]
+    const plato = MENU.find(p => p.id === diagnostico.plato_id)
+    setResultado({ mood: state.mood, pct: state.pct ?? 0.6, diagnostico, plato })
+    const espera = setTimeout(() => setFase('listo'), 2400)
+    return () => clearTimeout(espera)
   }, [])
 
   const mood = resultado?.mood || 'tranquilo'
